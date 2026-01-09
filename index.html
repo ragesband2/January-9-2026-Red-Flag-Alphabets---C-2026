@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flag Alphabets - C 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff3366, #ff6633);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #cc33ff;
+        }
+        
+        .table-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.3);
+        }
+        
+        th {
+            background-color: rgba(255, 51, 102, 0.2);
+            padding: 15px;
+            text-align: left;
+            font-size: 1.2rem;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 51, 102, 0.1);
+        }
+        
+        .red-flag-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .red-flag-text {
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .red-flag-text:hover {
+            color: #ff3366;
+            transform: translateX(5px);
+        }
+        
+        .red-flag-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            animation: hueRotate 2s ease-in-out infinite alternate, glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes hueRotate {
+            0% {
+                filter: hue-rotate(0deg) saturate(100%);
+            }
+            100% {
+                filter: hue-rotate(180deg) saturate(150%);
+            }
+        }
+        
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px rgba(255, 51, 102, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(255, 51, 102, 0.8), 0 0 30px rgba(255, 102, 51, 0.6);
+            }
+        }
+        
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .voice-btn {
+            padding: 10px 20px;
+            background-color: rgba(255, 51, 102, 0.3);
+            border: 1px solid #ff3366;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            background-color: rgba(255, 51, 102, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .voice-btn.active {
+            background-color: #ff3366;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Red Flag Alphabets</h1>
+        <div class="subtitle">C 2026 - Mga Babala sa Relasyon</div>
+    </header>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Bilang</th>
+                    <th>Red Flag</th>
+                    <th>Larawan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="close relationship">Close relationship</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/close1/80/80.jpg" alt="Close relationship">
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="casual relationship">Casual relationship</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/casual2/80/80.jpg" alt="Casual relationship">
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Crush pero walang ibig sabihin yun">Crush pero walang ibig sabihin yun</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/crush3/80/80.jpg" alt="Crush pero walang ibig sabihin yun">
+                    </td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Copy paste delete">Copy paste delete</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/copy4/80/80.jpg" alt="Copy paste delete">
+                    </td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Cheat hindi loyal dadami ex">Cheat hindi loyal dadami ex</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/cheat5/80/80.jpg" alt="Cheat hindi loyal dadami ex">
+                    </td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Coward">Coward</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/coward6/80/80.jpg" alt="Coward">
+                    </td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Cut off">Cut off</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/cutoff7/80/80.jpg" alt="Cut off">
+                    </td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Cold">Cold</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/cold8/80/80.jpg" alt="Cold">
+                    </td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Crush">Crush</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/crush9/80/80.jpg" alt="Crush">
+                    </td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Crush wasak">Crush wasak</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/wasak10/80/80.jpg" alt="Crush wasak">
+                    </td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Crush pero di ako gusto">Crush pero di ako gusto</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/crush11/80/80.jpg" alt="Crush pero di ako gusto">
+                    </td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Crush pero taken sa iba">Crush pero taken sa iba</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/taken12/80/80.jpg" alt="Crush pero taken sa iba">
+                    </td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Crush pero may sabit at lamat na">Crush pero may sabit at lamat na</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/sabit13/80/80.jpg" alt="Crush pero may sabit at lamat na">
+                    </td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Crush pero napaaway ako kayna third party niya">Crush pero napaaway ako kayna third party niya</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/thirdparty14/80/80.jpg" alt="Crush pero napaaway ako kayna third party niya">
+                    </td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Conceal no consent ayaw na">Conceal no consent ayaw na</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/conceal15/80/80.jpg" alt="Conceal no consent ayaw na">
+                    </td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Close heart pero hindi makamove on">Close heart pero hindi makamove on</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/closeheart16/80/80.jpg" alt="Close heart pero hindi makamove on">
+                    </td>
+                </tr>
+                <tr>
+                    <td>17</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Close heart pero may third party nayan agad">Close heart pero may third party nayan agad</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/thirdparty17/80/80.jpg" alt="Close heart pero may third party nayan agad">
+                    </td>
+                </tr>
+                <tr>
+                    <td>18</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Closure wala tanga">Closure wala tanga</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/closure18/80/80.jpg" alt="Closure wala tanga">
+                    </td>
+                </tr>
+                <tr>
+                    <td>19</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Cheat kaya di loyal tanga">Cheat kaya di loyal tanga</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/cheat19/80/80.jpg" alt="Cheat kaya di loyal tanga">
+                    </td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Confess hindi mahal">Confess hindi mahal</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/confess20/80/80.jpg" alt="Confess hindi mahal">
+                    </td>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Confrontation habambuhay ex">Confrontation habambuhay ex</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/confrontation21/80/80.jpg" alt="Confrontation habambuhay ex">
+                    </td>
+                </tr>
+                <tr>
+                    <td>22</td>
+                    <td>
+                        <div class="red-flag-item">
+                            <div class="red-flag-text" data-voice="Contact rule break si ex ginawang tanga">Contact rule break si ex ginawang tanga</div>
+                        </div>
+                    </td>
+                    <td>
+                        <img class="red-flag-image" src="https://picsum.photos/seed/contact22/80/80.jpg" alt="Contact rule break si ex ginawang tanga">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="voice-controls">
+        <button class="voice-btn" id="maleVoice">Lalaki Boses</button>
+        <button class="voice-btn" id="femaleVoice">Babae Boses</button>
+        <button class="voice-btn" id="stopVoice">Itigil</button>
+    </div>
+    
+    <footer>
+        <p>© 2026 Red Flag Alphabets - C Edition</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const redFlagTexts = document.querySelectorAll('.red-flag-text');
+            const maleVoiceBtn = document.getElementById('maleVoice');
+            const femaleVoiceBtn = document.getElementById('femaleVoice');
+            const stopVoiceBtn = document.getElementById('stopVoice');
+            
+            let currentVoice = null;
+            let speechSynthesis = window.speechSynthesis;
+            let currentUtterance = null;
+            
+            // Load voices
+            function loadVoices() {
+                const voices = speechSynthesis.getVoices();
+                
+                // Find male and female voices (if available)
+                const maleVoices = voices.filter(voice => voice.name.includes('Male') || voice.name.includes('male'));
+                const femaleVoices = voices.filter(voice => voice.name.includes('Female') || voice.name.includes('female'));
+                
+                // Set default voices
+                if (maleVoices.length > 0) {
+                    maleVoiceBtn.dataset.voiceIndex = voices.indexOf(maleVoices[0]);
+                } else if (voices.length > 0) {
+                    maleVoiceBtn.dataset.voiceIndex = 0; // Fallback to first voice
+                }
+                
+                if (femaleVoices.length > 0) {
+                    femaleVoiceBtn.dataset.voiceIndex = voices.indexOf(femaleVoices[0]);
+                } else if (voices.length > 1) {
+                    femaleVoiceBtn.dataset.voiceIndex = 1; // Fallback to second voice
+                } else if (voices.length > 0) {
+                    femaleVoiceBtn.dataset.voiceIndex = 0; // Fallback to first voice
+                }
+                
+                // Set default voice to male
+                currentVoice = maleVoiceBtn.dataset.voiceIndex;
+                maleVoiceBtn.classList.add('active');
+            }
+            
+            // Load voices immediately if available, otherwise wait for voiceschanged event
+            if (speechSynthesis.getVoices().length > 0) {
+                loadVoices();
+            } else {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            // Voice button event listeners
+            maleVoiceBtn.addEventListener('click', function() {
+                currentVoice = this.dataset.voiceIndex;
+                maleVoiceBtn.classList.add('active');
+                femaleVoiceBtn.classList.remove('active');
+            });
+            
+            femaleVoiceBtn.addEventListener('click', function() {
+                currentVoice = this.dataset.voiceIndex;
+                femaleVoiceBtn.classList.add('active');
+                maleVoiceBtn.classList.remove('active');
+            });
+            
+            stopVoiceBtn.addEventListener('click', function() {
+                speechSynthesis.cancel();
+            });
+            
+            // Red flag text click event listener
+            redFlagTexts.forEach(text => {
+                text.addEventListener('click', function() {
+                    const textToSpeak = this.getAttribute('data-voice');
+                    
+                    // Cancel any ongoing speech
+                    speechSynthesis.cancel();
+                    
+                    // Create new utterance
+                    currentUtterance = new SpeechSynthesisUtterance(textToSpeak);
+                    
+                    // Set voice
+                    if (currentVoice !== null) {
+                        const voices = speechSynthesis.getVoices();
+                        currentUtterance.voice = voices[currentVoice];
+                    }
+                    
+                    // Set language to Filipino (Tagalog)
+                    currentUtterance.lang = 'fil-PH';
+                    
+                    // Set rate and pitch
+                    currentUtterance.rate = 0.9;
+                    currentUtterance.pitch = 1.0;
+                    
+                    // Speak the text
+                    speechSynthesis.speak(currentUtterance);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
